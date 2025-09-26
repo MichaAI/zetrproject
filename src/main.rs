@@ -1,6 +1,11 @@
 use std::time::Duration;
 
+use rocket::response::stream::Event;
+use rocket::response::stream::EventStream;
+use rocket::serde::json::Json;
 use rocket::{catch, catchers, get, routes};
+use tracing::info;
+use ztp_tokens::tokenize;
 
 mod rest;
 
@@ -26,7 +31,7 @@ fn not_found() -> &'static str {
     "\n[SYSTEM_ERROR]: You are knocking on the wrong door. Or maybe... this door doesn't exist yet.\n"
 }
 
-const ROOT_MSG: &'static str = r#"
+const ROOT_MSG: &str = r#"
 Привет. Похоже, адрес для ZetrProject попал в нужные руки.
 Что ж, начнём.
 
